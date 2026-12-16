@@ -1,0 +1,34 @@
+# uaeroots.com
+#
+# Published family pages carry the names of living people. The tree's owner
+# chose to publish it; the relatives named inside it did not choose to be
+# absorbed into a training corpus. So the two are separated deliberately:
+# search engines may index those pages, because families finding each other
+# is the whole point of the directory. Training crawlers may not.
+#
+# /share/<token> is a bearer credential in a URL. It must never be crawled
+# by anything, ever.
+
+User-agent: *
+Allow: /
+Disallow: /share/
+Disallow: /api/
+
+# Training and answer-engine crawlers: the marketing pages only.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Allow: /$
+Allow: /privacy
+Disallow: /family/
+Disallow: /directory/
+Disallow: /share/
+Disallow: /api/
+
+Sitemap: https://uaeroots.com/sitemap.xml

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Only pages that actually have content are listed. The directory pages
+  (/directory/AZ, /DU, /SH, /AJ, /UQ, /RK, /FU and /all) are live routes but
+  every one of them is empty today — no tree has been published — and listing
+  empty pages in a sitemap is a thin-content signal. Add them here once trees
+  are actually published.
+
+  /share/<token> is never listed: the token is a credential.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://uaeroots.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://uaeroots.com/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

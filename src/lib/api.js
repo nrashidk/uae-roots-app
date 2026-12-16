@@ -1,3 +1,5 @@
+import { trackSignup } from "./pixel";
+
 const API_BASE_URL = "/api";
 
 // Request tracing. No form data, but one line per call is noisy in production.
@@ -106,11 +108,18 @@ export const api = {
     // the verified Firebase token only; it ignores any email in this body. Sending
     // one was the client half of the account-takeover fixed 20 Aug — an attacker
     // put a victim's address here and was handed the victim's session.
-    getToken: (userId, provider, firebaseIdToken) =>
-      fetchAPI("/auth/token", {
+    getToken: async (userId, provider, firebaseIdToken) => {
+      const result = await fetchAPI("/auth/token", {
         method: "POST",
         body: JSON.stringify({ userId, provider, firebaseIdToken }),
-      }),
+      });
+      // The server sets isNewUser when no account existed for this identity,
+      // which makes this the one place that can tell a Google, Microsoft or
+      // email SIGN-UP from a return visit. Nothing is passed to the pixel —
+      // the event is a bare count. See src/lib/pixel.js.
+      if (result?.isNewUser) trackSignup();
+      return result;
+    },
     // Records terms acceptance for an account that predates the sign-up gate.
     // The server writes only when the column is NULL, so calling this twice
     // returns the FIRST timestamp — it cannot rewrite a real earlier one.
@@ -131,11 +140,15 @@ export const api = {
         method: "POST",
         body: JSON.stringify({ phoneNumber }),
       }),
-    verifySmsCode: (phoneNumber, code) =>
-      fetchAPI("/sms/verify-code", {
+    verifySmsCode: async (phoneNumber, code) => {
+      const result = await fetchAPI("/sms/verify-code", {
         method: "POST",
         body: JSON.stringify({ phoneNumber, code }),
-      }),
+      });
+      // Same signal on the phone path. The number is NOT passed on.
+      if (result?.isNewUser) trackSignup();
+      return result;
+    },
     logout: () =>
       fetchAPI("/auth/logout", {
         method: "POST",

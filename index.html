@@ -4,7 +4,52 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- A share token lives in the path (/share/<token>) and is a bearer
+         credential. Without this, that whole path is sent as the Referer to
+         every cross-origin request the page makes — Google Fonts, Meta, any
+         future third party. same-origin keeps the path inside the site. -->
+    <meta name="referrer" content="same-origin" />
     <meta name="description" content="شجرة عائلة مبنية للعائلة الخليجية: سلاسل النسب، وتعدد الزوجات، وروابط الرضاعة. خاصة تماماً." />
+
+    <!-- Link previews. Without these, every uaeroots.com link pasted into
+         WhatsApp, an Instagram DM or Telegram renders as a bare URL with no
+         card — which is most of how this product is meant to spread.
+
+         These are deliberately static and identical on every route. A
+         /share/<token> link must NOT preview the tree behind it: the card is
+         rendered by WhatsApp's servers and shown to anyone in the chat, so a
+         per-tree card would leak names to whoever the link was forwarded to.
+         The generic card is the correct behaviour there, not a shortcut. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="جذور الإمارات" />
+    <meta property="og:locale" content="ar_AE" />
+    <meta property="og:url" content="https://uaeroots.com/" />
+    <meta property="og:title" content="جذور الإمارات — شجرة العائلة الإماراتية" />
+    <meta property="og:description" content="شجرة عائلة مبنية للعائلة الخليجية: سلاسل النسب، وتعدّد الزوجات، وروابط الرضاعة. خاصة تماماً." />
+    <meta property="og:image" content="https://uaeroots.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="جذور الإمارات — شجرة عائلة من ثلاثة أجيال" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="جذور الإمارات — شجرة العائلة الإماراتية" />
+    <meta name="twitter:description" content="شجرة عائلة مبنية للعائلة الخليجية: سلاسل النسب، وتعدّد الزوجات، وروابط الرضاعة." />
+    <meta name="twitter:image" content="https://uaeroots.com/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "جذور الإمارات",
+        "alternateName": "UAE Roots",
+        "url": "https://uaeroots.com/",
+        "inLanguage": "ar-AE",
+        "applicationCategory": "https://schema.org/LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "منصّة لبناء شجرة العائلة الإماراتية والخليجية: سلاسل النسب، وتعدّد الزوجات، وروابط الرضاعة.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AED" }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
