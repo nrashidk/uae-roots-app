@@ -53,6 +53,7 @@ import {
 } from "./lib/dataTransform.js";
 import TreeCanvas from "./components/FamilyTree/TreeCanvas.jsx";
 import { useNavigate, useLocation } from "react-router-dom";
+import { QRCodeSVG } from "qrcode.react";
 import { useAuth } from "./hooks/useAuth";
 import { formatAge } from "@/lib/utils";
 import {
@@ -695,6 +696,12 @@ function App() {
     signupPrivacy: "سياسة الخصوصية",
     signupConfirm: "إنشاء الحساب",
     signupCancel: "إلغاء",
+    pledgeTitle: "تعهّد توثيق الأنساب",
+    pledgeOne: "أُدخل معلومات النسب بعد التحقق منها بقدر ما أستطيع.",
+    pledgeTwo: "أُقرّ بأن لي الحق في إضافة بيانات أقاربي، وأتحمّل مسؤولية ذلك.",
+    pledgeThree: "ألتزم بتصحيح أي خطأ أو إزالة أي بيان عند طلب صاحبه.",
+    pledgeFour:
+      "أفهم أن جذور الإمارات تعرض ما يُدخَل ولا تصادق على صحّة الأنساب.",
     currentSession: "الجلسة الحالية",
     enterPhone: "أدخل رقم الهاتف",
     sendCode: "إرسال الرمز",
@@ -2984,6 +2991,25 @@ function App() {
                 {identity}
               </span>
             </p>
+            {/* Shown at sign-up rather than at tree creation, because this is
+                the one gate every account already passes through and the one
+                whose acceptance is already recorded (users.terms_accepted_at).
+                Almost everyone named in a tree never registered and cannot be
+                asked, so the person entering their data is the only one who can
+                be asked anything. This does not decide who the controller is —
+                that is set by law, not by a checkbox — it records that the
+                question was put. */}
+            <div className="rounded border border-gray-200 bg-gray-50 p-3 text-right">
+              <p className="text-xs font-medium text-gray-700">
+                {t.pledgeTitle}
+              </p>
+              <ul className="mt-2 list-disc list-inside space-y-1 text-xs text-gray-600">
+                <li>{t.pledgeOne}</li>
+                <li>{t.pledgeTwo}</li>
+                <li>{t.pledgeThree}</li>
+                <li>{t.pledgeFour}</li>
+              </ul>
+            </div>
             <p className="text-xs text-gray-500 text-right">
               {t.signupTerms} —{" "}
               <a
@@ -7660,20 +7686,22 @@ function App() {
               </DialogTitle>
             </DialogHeader>
             <div className="text-center py-1">
-              {/* Rendered by a public QR service rather than a bundled library:
-                  one <img> against ~50 KB of JavaScript for a feature used
-                  occasionally. The token is in the URL, so it is visible to that
-                  service — acceptable for a link the owner is about to show on
-                  screen anyway, and the alternative is shipping the library. */}
+              {/* Generated in the browser, NOT by a public QR service.
+                  The share token is a bearer credential for a tree that was
+                  never published. Sending it to api.qrserver.com put that
+                  credential into a third party's access logs permanently, for
+                  every tree ever shared, with no expiry unless one was set.
+                  Showing the code to one person in the room is not the same
+                  exposure as logging it with a stranger, which is what the
+                  note this replaces assumed. The library also costs
+                  about 6 KB gzipped, not the ~50 KB that note estimated. */}
               {treeSettings.shareToken && (
-                <img
-                  alt="رمز المشاركة"
+                <QRCodeSVG
                   className="mx-auto border rounded-md"
-                  width={200}
-                  height={200}
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
-                    `${window.location.origin}/share/${treeSettings.shareToken}`,
-                  )}`}
+                  size={200}
+                  marginSize={2}
+                  title="رمز المشاركة"
+                  value={`${window.location.origin}/share/${treeSettings.shareToken}`}
                 />
               )}
               <p className="text-[11px] text-gray-400 mt-3 leading-relaxed">

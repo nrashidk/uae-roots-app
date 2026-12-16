@@ -36,7 +36,7 @@ export function PrivacyPolicy() {
               <Shield className="h-8 w-8 text-[#E0C07E]" />
             </div>
             <h1 className="text-3xl font-medium text-[#E0C07E]">سياسة الخصوصية</h1>
-            <p className="text-[#9A9484] mt-2">آخر تحديث: يوليو ٢٠٢٦</p>
+            <p className="text-[#9A9484] mt-2">آخر تحديث: ديسمبر ٢٠٢٦</p>
           </div>
 
           <section className="space-y-4">
@@ -107,7 +107,16 @@ export function PrivacyPolicy() {
             </p>
             <ul className="list-disc list-inside space-y-2 text-[#DDD6C6] mr-4">
               <li><strong>التصحيح:</strong> يمكنك تعديل بياناتك من خلال الموقع</li>
-              <li><strong>الحذف:</strong> يمكنك حذف حسابك وجميع بياناتك</li>
+              <li><strong>الحذف:</strong> يمكنك حذف حسابك وبياناتك — مع الاستثناءين الموضّحين في «الاحتفاظ بالبيانات» أدناه</li>
+              {/* The two rights above belong to an ACCOUNT HOLDER, over their own
+                  account. Most people recorded here never registered — they were
+                  added by a relative — and until this bullet existed the policy
+                  gave them no route at all, which is the population the whole
+                  third-party question is about. */}
+              <li>
+                <strong>إن لم يكن لديك حساب ووجدت بياناتك في شجرة أحد أقاربك:</strong>{" "}
+                راسلنا على support@uaeroots.com لتصحيحها أو إزالتها.
+              </li>
             </ul>
           </section>
 
@@ -150,10 +159,26 @@ export function PrivacyPolicy() {
                 الاحتفاظ بالبيانات
               </h2>
             </div>
+            {/* This paragraph used to end "ولا يبقى منها شيء" — nothing
+                remains. That stopped being true when tree_copies shipped in
+                September: the delete handler clears people, relationships,
+                edit_history, deletion snapshots, trees, users and audit logs,
+                but it does NOT touch tree_copies, and created_by there carries
+                no foreign key, so nothing cascades either. That is deliberate —
+                a record of where a family's data went should outlive the account
+                that sent it — but the policy has to say so. The second case is
+                not fixable at all: a redeemed copy lives in someone else's tree.
+                If the deletion behaviour changes, change this paragraph with it. */}
             <p className="text-[#DDD6C6] leading-relaxed">
-              نحتفظ ببياناتك طالما أن حسابك نشط. عند حذف حسابك، تُحذف جميع
-              بياناتك الشخصية وبيانات شجرة العائلة وسجلات النشاط فوراً ولا يبقى
-              منها شيء.
+              نحتفظ ببياناتك طالما أن حسابك نشط. عند حذف حسابك، تُحذف بيانات
+              حسابك وشجرتك وسجلات النشاط فوراً.
+            </p>
+            <p className="text-[#DDD6C6] leading-relaxed">
+              يبقى استثناءان: سجلّ النسخ التي أرسلتها — رمز النسخة وتاريخها
+              والأسماء والعلاقات التي تضمّنتها، دون أرقام هواتف أو بريد
+              إلكتروني — لأنه يوثّق أين ذهبت بيانات العائلة. وإن استُخدم رمز
+              نسخة قبل الحذف، فإن ما نُسخ أصبح جزءاً من شجرة من استلمه، ولا
+              يمكننا حذفه من شجرته.
             </p>
           </section>
 
